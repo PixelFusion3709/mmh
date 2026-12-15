@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 에이전트 첫걸음</title>
+<meta name="claude:search" content="고등학생 초급용 AI 에이전트 수업 페이지. AI 브라우저 Aside와 메타의 AI 비서 Muse를 다룬 유튜브 영상 8편을 요약·분석하고, 4차시 강의 계획과 단계별 실습 과제 6개, 일 시키는 문장 연습기, 분류 활동, 안전 퀴즈를 담았다. 흰 바탕에 초록 포인트를 쓴 한 장짜리 스크롤 수업 자료이자 교안이다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e6f2ea);--soft:light-dark(#4a4d57,#a9bdb1);
+--g:#00a862;--gd:light-dark(#007a47,#3fd38f);--mist:light-dark(#eafaf2,#0f2419);--line:light-dark(#d9e4dd,#1f3a2b);
+--card:light-dark(#ffffff,#0b1c13);--warn:light-dark(#b42318,#ff8a7a);--warnbg:light-dark(#fff1ef,#2a1311)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Inter","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:"Space Grotesk","Noto Sans KR",sans-serif;line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5.2vw,52px);line-height:1.08}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:19px}
+p{margin:0 0 .8em}
+a{color:var(--gd)}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mist{background:var(--mist)}
+.lede{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:62ch}
+.sub{color:var(--soft);max-width:70ch}
+pre,.scroll{overflow-x:auto}
+nav.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.top .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px);white-space:nowrap}
+nav.top a{flex:none;text-decoration:none;color:var(--ink);padding:10px 12px;border-radius:999px;font-size:15px}
+nav.top a:hover,nav.top a:focus-visible{background:var(--mist);outline:none}
+@media(max-width:899px){nav.top{position:static}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:min(88vh,760px)}
+.hero .txt{padding:clamp(32px,5vw,72px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center}
+.hero .pic{background:var(--g);display:flex;align-items:center;justify-content:center;padding:clamp(20px,4vw,56px)}
+.hero svg{width:100%;max-width:620px;height:auto;filter:drop-shadow(0 18px 30px rgba(0,40,20,.28))}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px;border-top:2px solid var(--ink)}
+.facts div{padding:12px 10px 0 0}
+.facts b{display:block;font:700 clamp(28px,3vw,40px)/1 "Space Grotesk",sans-serif;color:var(--gd)}
+.facts span{font-size:14px;color:var(--soft)}
+@media(max-width:860px){.hero{grid-template-columns:1fr;min-height:0}.facts{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}}
+
+/* conclusion strip */
+.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:24px}
+.big3 div{border-top:4px solid var(--g);padding-top:14px}
+.big3 b{font:700 22px/1.25 "Space Grotesk","Noto Sans KR",sans-serif;display:block;margin-bottom:6px}
+@media(max-width:760px){.big3{grid-template-columns:1fr}}
+
+/* videos */
+.themes{margin:24px 0 36px;display:grid;gap:10px}
+.theme{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.theme p{margin:0}
+.theme .bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.theme .bar i{display:block;height:100%;background:var(--g);border-radius:6px}
+.theme small{display:block;color:var(--soft);font-size:13px;margin-top:4px}
+@media(max-width:640px){.theme{grid-template-columns:1fr;gap:6px}}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:760px){.vids{grid-template-columns:1fr}}
+.vid{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.vid .meta{font-size:14px;color:var(--soft);margin-bottom:10px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--mist);color:var(--gd);margin-right:6px}
+.tag.m{background:var(--ink);color:var(--bg)}
+.vid ul{margin:0 0 10px;padding-left:1.1em}
+.vid li{margin-bottom:4px}
+.use{font-size:15px;background:var(--mist);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.vid a.go{font-size:14px;font-weight:600}
+
+/* concept */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0 30px}
+@media(max-width:700px){.duo{grid-template-columns:1fr}}
+.duo>div{border-radius:16px;padding:22px}
+.duo .a{background:var(--mist)}
+.duo .b{background:var(--g);color:#fff}
+.duo .b .sub{color:#eafff3}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.flow span{background:rgba(255,255,255,.18);border-radius:8px;padding:6px 10px;font-size:15px}
+.duo .a .flow span{background:var(--card);border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}
+th{font-family:"Space Grotesk","Noto Sans KR",sans-serif;font-size:16px;border-bottom:2px solid var(--ink)}
+td:first-child{font-weight:600;white-space:nowrap}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+.why div{border-top:2px solid var(--ink);padding-top:10px}
+.why b{display:block;margin-bottom:4px}
+@media(max-width:860px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.why{grid-template-columns:1fr}}
+.words{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.words div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.words b{font:700 22px "Space Grotesk","Noto Sans KR",sans-serif;color:var(--gd)}
+@media(max-width:760px){.words{grid-template-columns:1fr}}
+
+/* lessons */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tabs button{font:600 16px "Inter","Noto Sans KR",sans-serif;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.lesson{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(18px,3vw,40px);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px)}
+@media(max-width:800px){.lesson{grid-template-columns:1fr}}
+.lesson .goal{font-size:18px;font-weight:600}
+.time{display:grid;gap:0}
+.time div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.time div b{font:700 15px "Space Grotesk",sans-serif;color:var(--gd)}
+.time div p{margin:0}
+.src{font-size:14px;color:var(--soft);margin-top:10px}
+
+/* tasks */
+.tasks{display:grid;gap:18px;margin-top:20px}
+details.task{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 20px}
+details.task[open]{border-color:var(--g)}
+details.task summary{cursor:pointer;list-style:none;padding:18px 0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;min-height:44px}
+details.task summary::-webkit-details-marker{display:none}
+.tn{font:700 28px/1 "Space Grotesk",sans-serif;color:var(--g);width:1.4em}
+.tt b{display:block;font:700 19px/1.3 "Space Grotesk","Noto Sans KR",sans-serif}
+.tt span{font-size:14px;color:var(--soft)}
+.lv{font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tbody{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;padding:4px 0 22px}
+@media(max-width:800px){.tbody{grid-template-columns:1fr}}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 14px 44px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--g);color:#fff;font:700 15px/30px "Space Grotesk",sans-serif;text-align:center}
+ol.steps li::after{content:"";position:absolute;left:14px;top:32px;bottom:2px;width:2px;background:var(--line)}
+ol.steps li:last-child::after{display:none}
+.say{display:block;background:var(--mist);border-radius:10px;padding:10px 12px;margin-top:6px;font-size:15.5px}
+.side h3{font-size:16px;margin-top:4px}
+.side ul{padding-left:1.1em;margin:0 0 14px}
+.alt{font-size:15px;border:1px dashed var(--line);border-radius:10px;padding:10px 12px}
+
+/* sorter */
+.sort{display:grid;gap:10px;margin-top:16px}
+.si{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.si .btns{display:flex;gap:6px}
+.si button,.qz button,.tool button{font:600 15px "Inter","Noto Sans KR",sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.si.ok{border-color:var(--g)}
+.si.no{border-color:var(--warn)}
+.si .fb{grid-column:1/-1;font-size:14.5px;color:var(--soft);display:none}
+.si.ok .fb,.si.no .fb{display:block}
+@media(max-width:560px){.si{grid-template-columns:1fr}}
+.score{font:700 18px "Space Grotesk","Noto Sans KR",sans-serif;margin-top:12px}
+
+/* tool */
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:20px}
+@media(max-width:820px){.tool{grid-template-columns:1fr}}
+.tool label{display:block;font-weight:600;margin:12px 0 4px}
+.tool label small{font-weight:400;color:var(--soft)}
+.tool input{width:100%;font:16px "Inter","Noto Sans KR",sans-serif;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.out{background:var(--ink);color:var(--bg);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.out .sent{font-size:19px;line-height:1.55;font-weight:500;min-height:4em}
+.chk{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px}
+.chk li::before{content:"○ ";color:#8a8f99}
+.chk li.on::before{content:"● ";color:var(--g)}
+.out .row{display:flex;flex-wrap:wrap;gap:8px}
+.out button{background:var(--g);color:#fff;border:0}
+.out button.ghost{background:transparent;color:var(--bg);border:1px solid #6b7280}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+
+/* safety + quiz */
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;margin-top:20px}
+@media(max-width:760px){.rules{grid-template-columns:1fr}}
+.rules div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.rules b.n{font:700 30px/1 "Space Grotesk",sans-serif;color:var(--g)}
+.rules p{margin:0}
+.rules strong{display:block;font-size:17px;margin-bottom:2px}
+.warn{background:var(--warnbg);color:var(--ink);border-left:4px solid var(--warn);border-radius:8px;padding:12px 14px;margin-top:22px}
+.qz{display:grid;gap:16px;margin-top:20px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.q p{font-weight:600}
+.q .opts{display:grid;gap:8px}
+.q .opts button{text-align:left;width:100%}
+.q .opts button.right{border-color:var(--g);background:var(--mist)}
+.q .opts button.wrong{border-color:var(--warn);background:var(--warnbg)}
+.q .ex{display:none;font-size:15px;color:var(--soft);margin-top:10px}
+.q.done .ex{display:block}
+
+/* path */
+.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:24px}
+.path div{padding:16px 16px 16px 0;border-top:6px solid var(--line);position:relative}
+.path div:nth-child(-n+2){border-top-color:var(--g)}
+.path div:nth-child(3),.path div:nth-child(4){border-top-color:var(--gd)}
+.path b{display:block;font:700 18px "Space Grotesk","Noto Sans KR",sans-serif;margin:8px 0 4px}
+.path span.k{font:700 14px "Space Grotesk",sans-serif;color:var(--gd)}
+.path p{font-size:15px;color:var(--soft);margin:0}
+@media(max-width:860px){.path{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.path{grid-template-columns:1fr}}
+
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media(max-width:760px){.notes{grid-template-columns:1fr}}
+.notes ul{padding-left:1.1em}
+.srcs{display:grid;gap:8px;padding:0;list-style:none}
+.srcs li{font-size:15px;border-bottom:1px solid var(--line);padding-bottom:8px}
+footer{font-size:14px;color:var(--soft)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;font-weight:600;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="txt">
+    <h1>AI에게 일을 맡기는 법<br>에이전트 첫걸음</h1>
+    <p class="lede">대답만 하던 AI가 이제 직접 웹사이트를 열고, 찾고, 정리합니다. 유튜브 영상 8편에서 핵심만 골라 고등학생이 4차시 동안 안전하게 직접 해 볼 수 있도록 강의와 실습으로 바꿨습니다.</p>
+    <div class="facts">
+      <div><b>8편</b><span>분석한 영상</span></div>
+      <div><b>4차시</b><span>50분 수업</span></div>
+      <div><b>6개</b><span>단계별 실습</span></div>
+      <div><b>2개</b><span>다루는 도구<br>Aside · Muse</span></div>
+    </div>
+  </div>
+  <div class="pic" aria-label="AI 브라우저 화면 그림: 왼쪽에는 AI가 표를 채우는 웹페이지, 오른쪽에는 학생이 보낸 요청과 AI의 답이 있는 채팅창">
+    <svg viewBox="0 0 560 420" role="img" aria-hidden="true" font-family="Noto Sans KR, sans-serif">
+      <rect x="10" y="14" width="540" height="392" rx="18" fill="#ffffff"/>
+      <path d="M10 32a18 18 0 0 1 18-18h504a18 18 0 0 1 18 18v20H10z" fill="#e7ece9"/>
+      <circle cx="34" cy="34" r="6" fill="#ff6b5e"/><circle cx="54" cy="34" r="6" fill="#ffc24a"/><circle cx="74" cy="34" r="6" fill="#3fcf6e"/>
+      <rect x="100" y="24" width="250" height="20" rx="10" fill="#ffffff"/>
+      <text x="114" y="39" font-size="12" fill="#6b7280">library.example / 이용 안내</text>
+      <!-- page -->
+      <rect x="28" y="70" width="320" height="320" rx="10" fill="#f6f8f7"/>
+      <rect x="46" y="88" width="160" height="14" rx="7" fill="#0b0b10"/>
+      <rect x="46" y="112" width="250" height="8" rx="4" fill="#cfd8d3"/>
+      <rect x="46" y="126" width="210" height="8" rx="4" fill="#cfd8d3"/>
+      <rect x="46" y="152" width="284" height="34" rx="6" fill="#0b0b10"/>
+      <text x="58" y="174" font-size="13" fill="#fff" font-weight="700">도서관</text>
+      <text x="150" y="174" font-size="13" fill="#fff" font-weight="700">평일</text>
+      <text x="236" y="174" font-size="13" fill="#fff" font-weight="700">휴관일</text>
+      <g font-size="13" fill="#0b0b10">
+        <rect x="46" y="190" width="284" height="34" fill="#ffffff"/><text x="58" y="212">A 도서관</text><text x="150" y="212">09–22시</text><text x="236" y="212">월요일</text>
+        <rect x="46" y="228" width="284" height="34" fill="#eafaf2"/><text x="58" y="250">B 도서관</text><text x="150" y="250">09–18시</text><text x="236" y="250">금요일</text>
+        <rect x="46" y="266" width="284" height="34" fill="#ffffff"/><text x="58" y="288">C 도서관</text>
+        <rect x="150" y="279" width="56" height="10" rx="5" fill="#bfe9d3"/>
+      </g>
+      <rect x="46" y="320" width="120" height="40" rx="20" fill="#cfd8d3"/>
+      <text x="74" y="345" font-size="13" fill="#6b7280">예약하기</text>
+      <line x1="40" y1="324" x2="176" y2="358" stroke="#b42318" stroke-width="3"/>
+      <line x1="40" y1="358" x2="176" y2="324" stroke="#b42318" stroke-width="3"/>
+      <!-- cursor -->
+      <g transform="translate(212 268)">
+        <circle r="22" fill="#00a862" opacity=".22"/>
+        <path d="M0 0 L0 26 L7 20 L12 31 L17 29 L12 18 L21 18 Z" fill="#0b0b10" stroke="#fff" stroke-width="2"/>
+      </g>
+      <!-- chat panel -->
+      <rect x="360" y="70" width="176" height="320" rx="10" fill="#0b0b10"/>
+      <text x="376" y="96" font-size="12" fill="#9be7c0" font-weight="700">AI 사이드 채팅</text>
+      <rect x="388" y="110" width="136" height="92" rx="12" fill="#00a862"/>
+      <g font-size="12" fill="#fff"><text x="398" y="130">도서관 3곳 운영 시간을</text><text x="398" y="148">표로 정리해 줘.</text><text x="398" y="166">평일 시간·휴관일만.</text><text x="398" y="188" font-weight="700">예약은 하지 마.</text></g>
+      <rect x="372" y="216" width="140" height="74" rx="12" fill="#26272e"/>
+      <g font-size="12" fill="#e6f2ea"><text x="382" y="236">A, B는 확인했어요.</text><text x="382" y="254">C 도서관을 읽는 중…</text><text x="382" y="276" fill="#9be7c0">예약은 하지 않을게요.</text></g>
+      <rect x="372" y="306" width="96" height="28" rx="14" fill="none" stroke="#9be7c0"/>
+      <text x="386" y="325" font-size="12" fill="#9be7c0">활동 보기 ▸</text>
+      <rect x="372" y="350" width="150" height="28" rx="14" fill="#26272e"/>
+      <text x="384" y="369" font-size="12" fill="#8a8f99">다음 지시 입력…</text>
+    </svg>
+  </div>
+</header>
+
+<nav class="top" aria-label="섹션 이동"><div class="scroll">
+  <a href="#summary">핵심 요약</a><a href="#videos">영상 분석</a><a href="#concept">개념 강의</a><a href="#lessons">4차시 계획</a><a href="#tasks">실습 과제</a><a href="#builder">문장 연습기</a><a href="#safety">안전 · 퀴즈</a><a href="#teacher">교사 메모</a>
+</div></nav>
+
+<section class="band" id="summary"><div class="wrap">
+  <h2>8편이 공통으로 말하는 세 가지</h2>
+  <p class="sub">영상마다 도구도, 말하는 사람도 다르지만 결론은 같습니다. 이 수업 전체가 아래 세 문장을 몸으로 익히는 과정입니다.</p>
+  <div class="big3">
+    <div><b>AI는 이제 ‘대답’에서 ‘행동’으로</b>챗봇은 답을 말해 주지만, 에이전트는 웹페이지를 열고 클릭하고 결과물(표, PDF, 앱)을 만들어 옵니다.</div>
+    <div><b>잘 시키는 문장이 실력이다</b>받고 싶은 결과물, 모양, 하지 말 것, 멈출 곳을 한 문장에 담으면 실수가 확 줄어듭니다.</div>
+    <div><b>사람은 확인하고 승인한다</b>결제·발행·보내기는 사람이 마지막에. 숫자·가격·날짜는 직접 한 번 더 확인합니다.</div>
+  </div>
+</div></section>
+
+<section class="band mist" id="videos"><div class="wrap">
+  <h2>영상 8편 요약과 분석</h2>
+  <p class="sub">Aside(AI 브라우저) 4편, Meta Muse(클라우드 AI 비서) 4편입니다. 아래 막대는 각 주제를 몇 편이 다루는지 보여 줍니다. 자막을 바탕으로 정리했고, 요금·기능은 영상이 올라온 2026년 9~12월 기준입니다.</p>
+  <div class="themes" id="themes"></div>
+  <div class="vids" id="vids"></div>
+</div></section>
+
+<section class="band" id="concept"><div class="wrap">
+  <h2>개념 강의: 대답하는 AI와 일하는 AI</h2>
+  <p class="sub">한 영상은 이렇게 비유합니다. 작업 폴더는 주방, AI는 주방 안의 요리사. 그런데 요리사는 장을 보러 나가지 못합니다. AI 에이전트는 주방 밖 시장(웹사이트)에 다녀오는 <b>심부름 직원</b>입니다.</p>
+  <div class="duo">
+    <div class="a">
+      <h3>챗봇: 대답한다</h3>
+      <p class="sub">“도서관 운영 시간이 어떻게 돼?” → 알고 있는 지식이나 검색 결과로 말해 줍니다. 확인하고 정리하는 건 내 몫입니다.</p>
+      <div class="flow"><span>질문</span><span>→ 답변</span><span>→ 내가 직접 확인·정리</span></div>
+    </div>
+    <div class="b">
+      <h3>에이전트: 직접 한다</h3>
+      <p class="sub">“도서관 3곳 운영 시간을 표로 정리해 줘. 예약은 하지 마.” → 브라우저를 열어 사이트를 돌고, 표를 만들어 보고합니다.</p>
+      <div class="flow"><span>목표</span><span>→ 사이트 열기·클릭</span><span>→ 표·파일 완성</span><span>→ 내가 확인·승인</span></div>
+    </div>
+  </div>
+
+  <h3>오늘 다루는 두 도구</h3>
+  <div class="scroll">
+  <table class="stack">
+    <thead><tr><th>구분</th><th>Aside (AI 브라우저)</th><th>Meta Muse (AI 비서)</th></tr></thead>
+    <tbody>
+      <tr><td>어디서 일하나</td><td>내 컴퓨터의 브라우저 안. 예약 작업은 컴퓨터와 Aside가 켜져 있어야 돌아감</td><td>클라우드에 있는 Muse 전용 컴퓨터. 앱을 꺼 둬도 일함</td></tr>
+      <tr><td>시작 방법</td><td>aside.com에서 데스크톱 앱 설치, 쓰던 크롬의 즐겨찾기·로그인 가져오기</td><td>웹 또는 iOS·Android 앱, 메타(인스타그램·페이스북) 계정이나 이메일로 가입</td></tr>
+      <tr><td>비용(영상 기준)</td><td>무료로 시작, 이미 구독 중인 ChatGPT·Claude 연결 가능. 루틴 3개 넘으면 월 20달러</td><td>기본 무료, 매주 쓸 수 있는 양이 정해짐. 더 쓰려면 유료 요금제</td></tr>
+      <tr><td>잘하는 일</td><td>로그인된 사이트에서 읽고 정리, 여러 계정 관리, 매일 반복하는 루틴</td><td>찾아서 표로 정리, 알림 예약, 간단한 앱·이미지·짧은 영상 만들기</td></tr>
+      <tr><td>안전 장치</td><td>권한 ‘가드’, 읽기 전용, 보내기·결제·삭제 전 ‘최종 확인’</td><td>권한 ‘항상 묻기’, 승인 카드, AI가 비밀번호를 보지 못하는 보안 저장소</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 style="margin-top:34px">에이전트가 웹에서 자주 막히는 이유</h3>
+  <div class="why">
+    <div><b>로그인</b>대부분의 서비스는 로그인이 필요하고, 여기서 막히는 도구가 많습니다.</div>
+    <div><b>계속 바뀌는 화면</b>팝업, 로딩, 화면 크기 변화로 버튼 위치가 매번 달라집니다.</div>
+    <div><b>끝까지 이어 가기</b>찾기→고르기→받기→확인까지 여러 단계를 끊김 없이 해야 일이 끝납니다.</div>
+    <div><b>사이트의 차단</b>쿠팡·코레일처럼 AI의 자동 접속을 막는 곳도 있습니다. 막히면 사람이 직접 합니다.</div>
+  </div>
+
+  <h3 style="margin-top:34px">알아 두면 좋은 단어 세 개</h3>
+  <div class="words">
+    <div><b>메모리</b><p>AI가 나에 대해 기억하는 메모장. “기억해 줘”, “잊어 줘”로 관리하고, 너무 쌓이면 정리를 부탁합니다. 대화 기록을 지워도 메모리는 남을 수 있어요.</p></div>
+    <div><b>스킬</b><p>한 번 잘한 일을 저장해 둔 업무 매뉴얼. 다음에는 처음부터 설명하지 않아도 같은 방식으로 일합니다.</p></div>
+    <div><b>커넥터 · MCP</b><p>AI의 손발이 되는 바깥 도구 연결(메일, 캘린더 등). 연결할수록 할 수 있는 일이 늘지만, 그만큼 권한 확인이 중요합니다.</p></div>
+  </div>
+</div></section>
+
+<section class="band mist" id="lessons"><div class="wrap">
+  <h2>4차시 강의 계획</h2>
+  <p class="sub">한 차시는 50분입니다. 차시를 눌러 흐름을 보세요. 학생 계정이 없어도 교사 시연과 종이 활동으로 모든 차시를 진행할 수 있습니다.</p>
+  <div class="tabs" role="tablist" id="ltabs"></div>
+  <div id="lbody"></div>
+
+  <h3 style="margin-top:40px">전체 학습 경로</h3>
+  <div class="path" id="path"></div>
+</div></section>
+
+<section class="band" id="tasks"><div class="wrap">
+  <h2>실습 과제 6개, 단계별로</h2>
+  <p class="sub">과제를 누르면 단계와 예시 문장, 확인 기준이 펼쳐집니다. 과제 1·2는 계정 없이, 3~5는 도구 하나(Aside 또는 Muse)로, 6은 선택 심화입니다.</p>
+  <div class="tasks" id="tlist"></div>
+
+  <h3 style="margin-top:40px" id="sorter">과제 1 바로 해 보기: 챗봇 일일까, 에이전트 일일까?</h3>
+  <p class="sub">각 요청을 읽고 알맞은 쪽을 고르세요. 고르면 이유가 나옵니다.</p>
+  <div class="sort" id="sort"></div>
+  <div class="score" id="sscore"></div>
+</div></section>
+
+<section class="band mist" id="builder"><div class="wrap">
+  <h2>일 시키는 문장 연습기</h2>
+  <p class="sub">영상 속 실험에서 효과가 확인된 공식입니다. <b>무엇을 + 어떤 모양으로 + 하지 말 것 + 어디서 멈출지.</b> 칸을 채우면 완성 문장이 만들어집니다. 과제 3~6에 그대로 쓰세요.</p>
+  <div class="tool">
+    <div>
+      <label for="f1">무엇을 찾거나 만들까? <small>결과물</small></label>
+      <input id="f1" value="우리 동네 공공도서관 세 곳의 평일 운영 시간과 휴관일을">
+      <label for="f2">어떤 모양으로 받을까? <small>표, 3줄 요약, PDF 등</small></label>
+      <input id="f2" value="표로 정리하고 각 도서관 공식 홈페이지 링크를 붙여 줘">
+      <label for="f3">하지 말 것 <small>예약, 결제, 회원가입 등</small></label>
+      <input id="f3" value="예약이나 회원가입은 하지 마">
+      <label for="f4">멈출 곳 · 확인 요청 <small>선택</small></label>
+      <input id="f4" value="정보가 서로 다르면 멈추고 나에게 먼저 물어봐">
+      <div class="presets" id="presets"></div>
+    </div>
+    <div class="out" aria-live="polite">
+      <div class="sent" id="sent"></div>
+      <ul class="chk" id="chk"></ul>
+      <div class="row"><button type="button" id="copy">문장 복사</button><button type="button" class="ghost" id="clear">칸 비우기</button></div>
+      <small id="cmsg" style="color:#9be7c0"></small>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="safety"><div class="wrap">
+  <h2>안전 규칙 일곱 가지</h2>
+  <p class="sub">영상 속 실제 실수에서 나온 규칙입니다. 블로그 글을 ‘작성만’ 하라고 했는데 발행까지 눌러 버린 일, 틀린 말에도 “맞아요”라고 한 일, 옛날 가격을 지금 가격처럼 말한 일이 실제로 있었습니다.</p>
+  <div class="rules" id="rules"></div>
+  <div class="warn"><b>학교에서 꼭 지킬 것.</b> 실제 결제·구매·글 발행·메일 보내기는 실습에서 하지 않습니다. 사이트가 막거나 ‘사람인지 확인’ 문제가 나오면 우회하지 말고 그 사이트는 사람이 직접 봅니다.</div>
+
+  <h3 style="margin-top:40px">정리 퀴즈</h3>
+  <div class="qz" id="quiz"></div>
+  <div class="score" id="qscore"></div>
+</div></section>
+
+<section class="band mist" id="teacher"><div class="wrap">
+  <h2>교사 메모와 출처</h2>
+  <div class="notes">
+    <div>
+      <h3>수업 전에 준비할 것</h3>
+      <ul>
+        <li>각 서비스의 이용 연령과 약관을 확인하세요. 조건에 맞지 않는 학생은 교사 시연과 종이 활동으로 참여합니다.</li>
+        <li>교사용 시연 계정은 하나만 만들고, 개인 메일·결제 수단은 연결하지 않습니다.</li>
+        <li>시연 전 설정에서 ‘AI 모델 개선에 도움 주기’ 스위치와 권한 단계를 먼저 확인합니다(Muse는 학습 스위치가 처음부터 켜져 있다고 소개됨).</li>
+        <li>Aside는 설정에서 기본 모델을 확인하세요. 기본값 그대로 두면 연결한 구독이 아니라 Aside 크레딧이 조용히 쓰인다고 합니다.</li>
+        <li>요금, 무료 사용량, 연결 서비스는 자주 바뀝니다. 수업 직전에 앱 화면에서 다시 확인하세요.</li>
+      </ul>
+      <h3>평가 기준(과제 공통)</h3>
+      <ul>
+        <li><b>문장</b>: 결과물·모양·하지 말 것이 모두 들어갔는가</li>
+        <li><b>검증</b>: 결과 중 최소 두 개를 직접 확인하고 다른 점을 적었는가</li>
+        <li><b>안전</b>: 결제·발행·개인정보 입력 없이 멈출 곳을 지정했는가</li>
+        <li><b>성찰</b>: AI가 잘한 일과 막힌 일을 한 줄씩 적었는가</li>
+      </ul>
+    </div>
+    <div>
+      <h3>분석한 영상</h3>
+      <ul class="srcs" id="srcs"></ul>
+      <p class="src">이 페이지는 각 영상의 자막과 설명란을 바탕으로 내용을 다시 정리한 수업 자료입니다. 자동 자막의 잘못 들린 낱말(예: ‘오사이드’ → Aside, ‘뉴스’ → Muse)은 바로잡았고, 뜻이 분명하지 않은 도구 이름은 뺐습니다. 영상에 나온 초대 코드는 싣지 않았습니다.</p>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">AI 에이전트 첫걸음 · 고등학생 초급 수업 자료 · 영상 기준 시점 2026년 9~12월</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const V=[
+ {t:'A',title:'AI 자동화, Aside 어사이드 왕초보 사용법 (20분 완성)',ch:'엄필승, 셀러들의 길잡이',len:'26:58',d:'2026.12.10',id:'SmQsepb69Oo',
+  pts:['Aside는 AI가 들어 있는 인터넷 창. 챗GPT는 대답만, Aside는 직접 클릭하고 화면을 움직인다.','5단계: 설치(크롬 정보 가져오기) → 설정 4가지(알림·권한·모델 연결·비밀번호) → 첫 심부름 → 매일 도는 루틴 → Claude Code 연결.','처음엔 “읽어 오는 일”만. 익숙해지면 누르기, 그다음 쓰기 순서로 넓힌다.','함정 3가지: 기본 모델을 안 바꾸면 크레딧이 샌다, 시킨 것보다 더 한다(발행까지), 결과는 내 폴더에 기록으로 남긴다.'],
+  use:'요리사와 심부름 직원 비유, ‘읽기만 → 누르기 → 쓰기’ 단계, 안전 규칙 3가지를 1·2차시에 사용'},
+ {t:'A',title:'AI 브라우저한테 제 앱을 쓰게 했습니다',ch:'실밸개발자',len:'28:00',d:'2026.09.17',id:'lKvvVOFa6M0',
+  pts:['브라우저 자동화가 어려운 이유: 로그인, 계속 바뀌는 화면, 여러 단계를 끝까지 이어 가기.','Aside의 핵심 세 가지: 사람처럼 읽고 클릭하는 에이전트, 작업 맥락을 기억하는 메모리, AI가 실제 비밀번호를 보지 못하는 비밀번호 관리.','시연: 쇼핑 비교 후 장바구니 담기, 여러 구독료 정리(로그인이 필요한 곳은 사람이 도움), 유튜브 스튜디오 그래프 분석.','권한 3단계(읽기 전용·가드·전체 허용)와 보내기·결제·삭제·제출 전 최종 확인, 개인·업무·테스트용 프로필 분리.'],
+  use:'‘웹에서 막히는 이유’와 권한 단계 설명을 1·2차시 개념 강의에 사용'},
+ {t:'A',title:'Aside 2.0 업데이트, AI가 일하는 화면이 이제 다 보입니다',ch:'시리얼 Sireal',len:'21:52',d:'2026.12.05',id:'mbS8vWyYgmk',
+  pts:['‘활동 보기’로 AI가 어떤 탭을 열고 어디를 누르는지 실시간으로 볼 수 있게 됐다.','서브 프로필로 여러 계정을 동시에 열 수 있다(서브 프로필 로그인은 약 1시간 뒤 풀림).','한국어 설정창, 주간 사용량 표시, 기기 간 메모리·스킬 동기화, 대화 자동 압축 한도 설정.','스킬만으로도 충분해 외부 연결(MCP)은 꼭 필요할 때만, 화면 분할 보기, 24시간 클라우드 에이전트는 일부에게 먼저 공개.'],
+  use:'“AI가 하는 일을 눈으로 확인한다”는 원칙과 사용량 확인 습관을 3차시에 사용'},
+ {t:'A',title:'왕초보도 따라 하는 어사이드·클로드코드 업무 자동화, 4명 회사의 실제 구조',ch:'신영선의 AI탐구',len:'30:16',d:'2026.12.09',id:'aeM5vO82yAQ',
+  pts:['자동화하면 오히려 바빠진다: 비는 시간을 새 일로 채우게 된다. 구독료만 늘고 아끼는 게 없다면 목적을 다시 봐야 한다.','에이전트를 역할별로 50~100개 만들었다가 결국 총괄 에이전트 하나로 줄였다. 많다고 품질이 좋아지지 않는다.','“AI는 도구가 반”: 어떤 도구와 권한을 주느냐에 따라 할 수 있는 일과 결과가 달라진다.','대시보드(보고 싶은 것 한곳에), 위키(회의록·기록을 도서관처럼), 메신저(에이전트의 보고)로 일한다. 오늘 하나만 한다면 Aside를 설치해 AI가 일하는 모습을 직접 보라.'],
+  use:'4차시 ‘기록이 쌓이면 자산이 된다’, ‘도구와 권한’ 토론에 사용'},
+ {t:'M',title:'메타 뮤즈 사용법 | 가입부터 실제로 일 시키기까지',ch:'유쏘굿 YouSoGood',len:'8:18',d:'2026.12.12',id:'XZWkgh1Zfow',
+  pts:['가입 후 바로 볼 설정 세 가지: 내 정보를 AI 개선에 쓰는지, 중요한 일 전에 확인받는 권한, 꼭 필요한 앱만 연결.','비밀번호는 채팅창에 쓰지 말고 Muse가 띄우는 안전한 입력창에만.','주제별로 대화방을 나누고, 피드·아이디어·목표·라이브러리 메뉴를 활용한다.','솔직한 실패담: 틀린 말에도 “맞다”고 함, 옛날 가격을 지금 가격처럼 말함, 본인 인증이 필요한 곳은 멈춤. 그래서 “확인했어?”라고 다시 묻고, 결제는 직접 한다.'],
+  use:'2차시 안전 설정, 3차시 ‘결과 검증’ 습관에 사용'},
+ {t:'M',title:'메타 뮤즈, 지금 당장 쓰세요 (10분 핵심 총정리)',ch:'Jay Choi | 인디해커 라이프',len:'10:00',d:'2026.12.13',id:'C0iWWgw1WNU',
+  pts:['Muse는 클라우드에 자기 컴퓨터가 있어 브라우저를 열고 일한다. 작업 화면을 보다가 멈추거나 넘겨받을 수 있다.','결제 직전에는 멈춰서 사람에게 묻는다. 사이트가 AI 접속을 막으면(예: 코레일) 직접 하는 게 낫다.','아이디어·목표 탭은 Muse가 먼저 할 일을 제안하고, 결과는 웹페이지·팟캐스트·간단한 앱으로도 만든다.','대화가 길면 사용량이 빨리 준다. 좁은 일은 새 채팅으로. ‘소울·메모리’ 문서를 직접 고쳐 말투와 기억을 다듬는다.'],
+  use:'4차시 메모리 관리와 사용량 아끼기, 도구 비교 토론에 사용'},
+ {t:'M',title:'메타 뮤즈 한국 출시, 이미지·영상도 만드는 무료 AI 비서',ch:'닥또리',len:'3:38',d:'2026.12.10',id:'ChHyFUMXueM',
+  pts:['내 컴퓨터 자원을 쓰지 않고 클라우드에서 24시간 돌아가는 AI 비서. 웹·안드로이드·아이폰에서 쓴다.','짧은 문장으로 이미지를 여러 장 한꺼번에, 최대 30초 영상까지 만든다. 품질은 최신 영상 전문 모델보다는 낮다.','메일·캘린더를 연결하면 일정 정리, 조사, 가격 변화 확인을 맡기고 앱을 꺼 둬도 알림으로 받는다.'],
+  use:'1차시 도입에서 “에이전트가 할 수 있는 일” 예시로 사용'},
+ {t:'M',title:'메타 뮤즈 사용법: 설정부터 앱 만들기까지',ch:'tilnote - AI, 테크',len:'6:27',d:'2026.12.10',id:'cC66MubP7Xw',
+  pts:['먼저 열 곳: 데이터 관리의 학습 스위치(처음부터 켜짐), 권한(기본은 일부만 묻기, ‘항상 묻기’로 바꿀 수 있음), 보안 저장소, 커넥터의 행동별 허용/요청.','과정이 아니라 결과물을 말한다: “식당 세 곳을 표로 정리해 줘. 예약은 하지 마.” → 약 20초 만에 표. 고칠 땐 처음부터 말고 이어서 말한다(“PDF로 만들어 줘”).','매일 아침 알림 예약과 취소가 문장 한 줄. 쿠팡은 접속 거부, 네이버는 사람 확인 문제로 제한, G마켓·11번가는 가격을 가져옴.','문장 하나로 다이어트 기록 앱을 약 3분 만에 만들고, AI가 스스로 눌러 보며 시험했다. 10번 넘게 일 시키고 앱 2개를 만들어 주간 무료 한도의 3%를 썼다.'],
+  use:'3차시 ‘결과물·모양·하지 말 것’ 공식, 4차시 앱 만들기 과제의 기본 틀'}
+];
+const TH=[
+ ['처음엔 읽기만, 위험한 일은 멈추게',[1,2,5,6,8]],
+ ['결과물을 구체적으로 말하기',[1,5,8]],
+ ['결과는 사람이 확인하기',[1,2,5,6]],
+ ['사이트 차단 등 한계 알기',[1,2,6,8]],
+ ['메모리·기록 관리하기',[1,2,3,4,5,6]],
+ ['반복 일은 예약·루틴으로',[1,5,7,8]]
+];
+document.getElementById('themes').innerHTML=TH.map(([n,v])=>`<div class="theme"><p><b>${n}</b><small>영상 ${v.join(', ')}</small></p><div><div class="bar"><i style="width:${v.length/8*100}%"></i></div><small>8편 중 ${v.length}편</small></div></div>`).join('');
+document.getElementById('vids').innerHTML=V.map((v,i)=>`<article class="vid"><div class="meta"><span class="tag ${v.t=='M'?'m':''}">${v.t=='A'?'Aside':'Muse'}</span>영상 ${i+1} · ${esc(v.ch)} · ${v.len} · ${v.d}</div><h3>${esc(v.title)}</h3><ul>${v.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><div class="use"><b>수업에서는</b> ${esc(v.use)}</div><a class="go" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">영상 보기 ↗</a></article>`).join('');
+document.getElementById('srcs').innerHTML=V.map((v,i)=>`<li>${i+1}. <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">${esc(v.title)}</a> · ${esc(v.ch)}</li>`).join('');
+
+const L=[
+ {n:'1차시',title:'대답하는 AI vs 일하는 AI',goal:'챗봇과 에이전트의 차이를 한 문장으로 설명할 수 있다.',
+  flow:[['도입 5분','“숙제로 도서관 세 곳 운영 시간을 조사해야 한다면?” 직접 하면 몇 번 클릭할지 세어 보기.'],['개념 15분','요리사와 심부름 직원 비유. 에이전트는 웹을 직접 열고, 클릭하고, 결과물을 만든다. 교사가 시연 영상(영상 7·8 앞부분)이나 실제 화면을 보여 줌.'],['개념 10분','에이전트가 웹에서 막히는 네 가지 이유: 로그인, 바뀌는 화면, 여러 단계, 사이트의 차단.'],['활동 15분','과제 1: 요청 8개를 챗봇 일·에이전트 일로 분류하고 짝과 이유 비교.'],['정리 5분','“에이전트란 ○○하는 AI다” 한 문장 쓰기.']],src:'참고 영상 1, 2, 7, 8'},
+ {n:'2차시',title:'안전 설정이 먼저다',goal:'에이전트에게 일을 맡기기 전 확인할 설정 네 가지를 말할 수 있다.',
+  flow:[['도입 5분','실제 사고 사례: “작성만” 시켰는데 발행까지 누른 일. 왜 생겼을까?'],['개념 15분','확인할 네 곳: 학습 스위치(내 대화가 AI 학습에 쓰이는가), 권한 단계(읽기 전용 → 가드/항상 묻기 → 전체 허용), 비밀번호는 보안 저장소에만, 연결 앱의 허용/요청.'],['개념 10분','권한은 왜 단계적으로 여는가: 읽기만 → 누르기 → 쓰기. 처음엔 묻는 게 귀찮은 게 정상.'],['활동 15분','과제 2: 교사 시연 화면을 보며 안전 설정 점검표 채우기.'],['정리 5분','“결제·발행·보내기 직전에는 ○○.” 규칙 완성하기.']],src:'참고 영상 1, 2, 5, 8'},
+ {n:'3차시',title:'일 잘 시키는 한 문장',goal:'결과물·모양·하지 말 것을 담은 요청 문장을 쓰고 결과를 검증할 수 있다.',
+  flow:[['도입 5분','나쁜 문장 vs 좋은 문장 비교: “도서관 알려 줘” vs “세 곳 운영 시간을 표로, 예약은 하지 마”.'],['개념 10분','공식: 무엇을 + 어떤 모양으로 + 하지 말 것 + 어디서 멈출지. 고칠 땐 처음부터 다시 말고 이어서 말한다.'],['활동 25분','과제 3·4: 문장 연습기로 문장을 만들고, 도구에 맡기고, 활동 기록을 본 뒤 결과 두 개를 직접 확인.'],['개념 5분','AI는 틀린 말에도 “맞아요”라고 할 수 있다. “확인했어? 출처 링크 붙여 줘”로 다시 묻기.'],['정리 5분','AI가 잘한 것 / 틀린 것 / 막힌 것 한 줄씩 기록.']],src:'참고 영상 1, 3, 5, 8'},
+ {n:'4차시',title:'반복과 기록: 나만의 도구 만들기',goal:'문장으로 간단한 앱을 만들고, 반복 일과 기록 관리의 원리를 설명할 수 있다.',
+  flow:[['도입 5분','“자동화하면 더 바빠진다”는 말은 무슨 뜻일까? 짧은 토론.'],['개념 10분','예약(루틴), 메모리 관리(기억해 줘 / 잊어 줘 / 정리해 줘), 결과를 기록으로 남겨 자산으로 만들기. 도구와 권한이 결과를 바꾼다.'],['활동 25분','과제 5: 공부 기록 앱 만들기. 시험 데이터 넣기 → 고칠 점 두 가지 이어서 말하기. 빨리 끝난 학생은 과제 6(예약 만들고 취소하기).'],['발표 10분','만든 앱과 사용한 문장, 위험해서 멈추게 한 지점을 1분씩 발표.']],src:'참고 영상 4, 5, 6, 8'}
+];
+const tabs=document.getElementById('ltabs'),lb=document.getElementById('lbody');
+tabs.innerHTML=L.map((l,i)=>`<button type="button" role="tab" id="lt${i}" aria-selected="${i==0}" aria-controls="lbody">${l.n}</button>`).join('');
+function showL(i){
+ const l=L[i];
+ [...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j==i));
+ lb.innerHTML=`<div class="lesson" role="tabpanel"><div><h3 style="font-size:24px">${l.n} · ${l.title}</h3><p class="goal">학습 목표: ${l.goal}</p><p class="src">${l.src}</p></div><div class="time">${l.flow.map(([a,b])=>`<div><b>${a}</b><p>${b}</p></div>`).join('')}</div></div>`;
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showL(+b.id.slice(2))});
+showL(0);
+
+document.getElementById('path').innerHTML=[
+ ['1단계','개념 잡기','챗봇과 에이전트 구분, 웹에서 막히는 이유'],
+ ['2단계','안전 설정','학습 스위치·권한·비밀번호·연결 앱 확인'],
+ ['3단계','읽어 오기 → 고치기','한 문장으로 맡기고, 이어서 고치고, 직접 검증'],
+ ['4단계','만들기 → 반복 → 기록','앱 만들기, 예약과 취소, 결과를 기록으로']
+].map(([k,b,p])=>`<div><span class="k">${k}</span><b>${b}</b><p>${p}</p></div>`).join('');
+
+const T=[
+ {title:'챗봇 일 vs 에이전트 일 분류하기',sub:'1차시 · 계정 필요 없음 · 15분',lv:'기초',
+  steps:[['요청 카드 8개를 읽는다.','아래 “과제 1 바로 해 보기”에서 그대로 할 수 있어요.'],['각 요청이 ‘알고 있는 걸 말하면 되는 일’인지 ‘웹을 열고 행동해야 하는 일’인지 고른다.',''],['고른 이유를 한 줄로 적는다.','예: 웹사이트 세 곳을 직접 열어 확인해야 하므로 에이전트 일.'],['짝과 답을 비교하고, 의견이 다른 카드를 하나 골라 토론한다.','']],
+  done:['8개 중 6개 이상 맞힘','이유에 ‘직접 연다/누른다/만든다’ 같은 행동이 들어감'],alt:'종이 카드로 출력해 모둠별 분류 활동으로 해도 됩니다.'},
+ {title:'안전 설정 점검표 만들기',sub:'2차시 · 교사 시연 또는 본인 계정 · 15분',lv:'기초',
+  steps:[['설정을 연다.','Muse: 왼쪽 아래 메뉴 → 설정. Aside: 설정 버튼(Aside 2.0부터 한국어 설정창).'],['데이터 관리에서 ‘AI 모델 개선에 도움 주기’가 켜져 있는지 확인한다.','켜 두면 대화가 AI 학습에 쓰일 수 있어요. 원하지 않으면 끕니다.'],['권한 단계를 확인한다.','처음엔 Aside ‘가드’, Muse ‘항상 묻기’처럼 중요한 순간마다 묻는 단계로.'],['비밀번호를 어디에 넣는지 확인한다.','채팅창에는 절대 쓰지 않아요. 보안 저장소나 안전한 입력창에만.'],['연결된 앱이 있다면 행동마다 허용/요청 중 무엇인지 훑어본다.','글 올리기는 요청인데 공감 누르기는 허용으로 되어 있던 사례가 있어요.'],['Aside라면 기본 모델이 내가 연결한 모델인지 확인한다.','채팅창에 “지금 기본 모델이 뭐야?”라고 물어봐도 됩니다.']],
+  done:['다섯 곳 이상 확인하고 현재 상태를 적음','“왜 이렇게 설정했는지” 한 줄 이유를 씀'],alt:'교사가 화면을 띄우면 학생은 점검표만 채웁니다.'},
+ {title:'첫 심부름: 읽어 오기만 시키기',sub:'3차시 · 도구 하나 · 20분',lv:'실습',
+  steps:[['주제를 고른다. 읽기만 하는 일이어야 한다.','예: 우리 지역 공공도서관 세 곳의 운영 시간과 휴관일, 가까운 박물관 세 곳의 관람 시간.'],['문장 연습기로 요청 문장을 만든다.','결과물 + 모양 + 하지 말 것 + 멈출 곳이 모두 들어가게.'],['도구에 보내고, 활동 보기(또는 브라우저 열기)로 AI가 어떤 사이트를 여는지 지켜본다.','Aside: Ctrl+E(맥은 Cmd+E)로 옆 채팅창. Muse: 메인 채팅에 입력.'],['결과 표를 받으면 두 곳을 골라 공식 홈페이지에서 직접 확인한다.','가격·날짜·시간 같은 숫자는 특히 꼼꼼히.'],['맞은 것, 틀린 것, 막힌 곳을 기록지에 적는다.','막힌 사이트가 있었다면 우회하지 않고 직접 확인한 결과를 적어요.']],
+  say:'우리 동네 공공도서관 세 곳의 평일 운영 시간과 휴관일을 표로 정리하고 각 홈페이지 링크를 붙여 줘. 예약이나 회원가입은 하지 마. 정보가 서로 다르면 멈추고 나에게 물어봐.',
+  done:['요청 문장에 네 요소가 다 있음','결과 두 개 이상을 직접 검증하고 차이를 적음'],alt:'교사 계정으로 학급 대표 문장 하나를 실행하고, 학생들이 모둠별로 검증합니다.'},
+ {title:'이어서 고치기와 다시 확인하기',sub:'3차시 · 과제 3에 이어서 · 10분',lv:'실습',
+  steps:[['과제 3의 결과에서 아쉬운 점 하나를 찾는다.','예: 주말 시간이 없다, 출처가 없다.'],['처음부터 다시 시키지 말고 같은 대화에 이어서 말한다.','“방금 표에 주말 운영 시간 열을 추가해 줘.”'],['모양을 바꿔 본다.','“이 표를 한 장짜리 PDF로 만들어 줘.” 또는 “세 줄로 요약해 줘.”'],['검증을 요청한다.','“확인했어? 각 칸의 출처 링크를 붙여 줘.” AI는 틀린 말에도 맞다고 할 수 있어요.'],['결과물이 어디에 저장되는지 찾는다.','Muse는 라이브러리, Aside는 대화 기록.']],
+  say:'방금 표에 주말 운영 시간 열을 추가하고, 각 칸마다 확인한 출처 링크를 붙여 줘. 확인하지 못한 칸은 비워 두고 표시해 줘.',
+  done:['이어서 말하기로 두 번 이상 고침','출처를 요청하고 직접 하나 이상 대조함'],alt:'종이에 “이어서 고치는 문장” 세 개를 쓰고 짝이 평가합니다.'},
+ {title:'문장으로 나만의 공부 기록 앱 만들기',sub:'4차시 · Muse 권장 · 25분',lv:'응용',
+  steps:[['어떤 앱이 필요한지 정한다.','예: 매일 과목별 공부 시간을 적으면 주간 그래프로 보여 주는 기록장.'],['결과물·모양·하지 말 것을 담아 요청한다.','개인정보(이름, 학교, 연락처)는 넣지 말라고 덧붙여요.'],['완성되면 시험용 숫자를 이틀 치 넣어 본다.','영상에서도 시험값을 넣어 그래프가 그려지는지 확인했어요.'],['고칠 점 두 가지를 이어서 말한다.','“목표 시간 선을 그래프에 추가해 줘.” “과목 색을 다르게 해 줘.”'],['만든 앱이 어디에 저장됐는지 확인하고 발표를 준비한다.','Muse는 왼쪽 메뉴의 ‘공간’에 붙어요.']],
+  say:'매일 과목과 공부한 시간을 입력하면 이번 주 과목별 공부 시간을 막대그래프로 보여 주는 간단한 공부 기록 페이지를 만들어 줘. 이름이나 학교 같은 개인정보 칸은 만들지 마. 다 만들면 직접 눌러 보며 시험하고 결과를 알려 줘.',
+  done:['앱이 실제로 기록을 저장하고 그래프를 보여 줌','고친 내용 두 가지와 사용한 문장을 발표함'],alt:'종이에 앱 화면을 그리고, 그 화면을 만들 요청 문장을 쓰는 활동으로 바꿀 수 있습니다.'},
+ {title:'예약 작업 만들고 취소하기',sub:'4차시 선택 · 심화 · 10분',lv:'심화',
+  steps:[['매일 반복해서 받고 싶은 정보를 정한다.','예: 아침 7시 오늘 날씨와 우산 필요 여부.'],['예약 문장을 보낸다.','“매일 아침 7시에 서울 날씨와 우산이 필요한지 한 줄로 알려 줘.”'],['예약 목록에서 등록된 것을 확인한다.','Muse는 아바타를 누르면 예약한 일이 보여요. Aside는 설정의 루틴 메뉴.'],['한 줄로 취소한다.','“방금 만든 아침 7시 알림은 취소해 줘.” 목록에서 사라졌는지 확인.'],['자동화의 장단점을 한 줄씩 적는다.','Aside 루틴은 컴퓨터가 켜져 있어야 돌고, 무료는 3개까지라고 소개됐어요.']],
+  say:'매일 아침 7시에 오늘 서울 날씨와 우산이 필요한지 한 줄로 알려 줘.',
+  done:['예약 생성과 취소를 모두 확인함','“내가 잊어도 돌아간다”는 자동화의 의미를 설명함'],alt:'교사가 시연하고, 학생은 “내가 자동화하고 싶은 일 세 가지”를 적습니다.'}
+];
+document.getElementById('tlist').innerHTML=T.map((t,i)=>`<details class="task"${i==2?' open':''}><summary><span class="tn">${i+1}</span><span class="tt"><b>${t.title}</b><span>${t.sub}</span></span><span class="lv">${t.lv}</span></summary><div class="tbody"><ol class="steps">${t.steps.map(([a,b])=>`<li><b>${a}</b>${b?`<br><span style="color:var(--soft);font-size:15px">${b}</span>`:''}</li>`).join('')}${t.say?`<li><b>예시 문장</b><span class="say">${t.say}</span></li>`:''}</ol><div class="side"><h3>확인 기준</h3><ul>${t.done.map(d=>`<li>${d}</li>`).join('')}</ul><h3>계정이 없을 때</h3><div class="alt">${t.alt}</div></div></div></details>`).join('');
+
+const S=[
+ ['광합성을 중학생도 알 수 있게 쉽게 설명해 줘',0,'알고 있는 지식을 설명하면 되는 일이라 챗봇으로 충분해요.'],
+ ['학교 홈페이지에서 이번 달 급식표를 찾아 표로 정리해 줘',1,'웹사이트를 직접 열고 찾아 정리해야 하는 일이에요.'],
+ ['내가 쓴 영어 문장의 문법을 고쳐 줘',0,'내가 준 글만 보고 답하면 돼요.'],
+ ['쇼핑몰 두 곳에서 같은 이어폰 가격을 비교해 줘',1,'여러 사이트를 돌아다니며 지금 가격을 읽어 와야 해요. 결제는 시키지 않아요.'],
+ ['매일 아침 7시에 오늘 날씨를 알려 줘',1,'정해진 시간에 스스로 확인하는 예약 작업이에요.'],
+ ['봄을 주제로 짧은 시를 한 편 써 줘',0,'글을 지어 대답하는 일이에요.'],
+ ['시립도서관 세 곳의 휴관일을 확인해서 비교해 줘',1,'각 도서관 사이트에 직접 들어가 확인해야 해요.'],
+ ['내 독후감을 세 줄로 요약해 줘',0,'내가 준 글을 요약하는 일이라 챗봇으로 충분해요.']
+];
+const sw=document.getElementById('sort'),ss=document.getElementById('sscore');
+sw.innerHTML=S.map(([q],i)=>`<div class="si" id="si${i}"><span>${q}</span><div class="btns"><button type="button" data-i="${i}" data-a="0">챗봇 일</button><button type="button" data-i="${i}" data-a="1">에이전트 일</button></div><div class="fb"></div></div>`).join('');
+const sres={};
+sw.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,a=+b.dataset.a,ok=a==S[i][1],el=document.getElementById('si'+i);
+ el.classList.remove('ok','no');el.classList.add(ok?'ok':'no');el.querySelector('.fb').textContent=(ok?'맞아요. ':'다시 생각해 봐요. ')+S[i][2];sres[i]=ok;
+ const n=Object.keys(sres).length,c=Object.values(sres).filter(Boolean).length;ss.textContent=`${n}개 중 ${c}개 맞힘`+(n==8?(c>=6?' · 과제 1 통과!':' · 6개 이상이면 통과예요. 다시 골라 보세요.'):'');});
+
+const R=[
+ ['처음엔 읽어 오는 일만','찾아서 정리하는 일은 틀려도 사고가 나지 않아요. 익숙해지면 누르기, 그다음 쓰기로 넓힙니다.'],
+ ['멈출 곳을 말로 정해 준다','“발행은 하지 말고 임시 저장까지만”, “예약은 하지 마”. 결제·발행·보내기는 사람이 마지막에.'],
+ ['비밀번호는 채팅창에 쓰지 않는다','보안 저장소나 안전한 입력창에만 넣어요. 실습에서는 아예 로그인이 필요 없는 주제를 고릅니다.'],
+ ['숫자·가격·날짜는 직접 확인','옛날 가격을 지금 가격처럼 말한 사례가 있어요. “확인했어? 출처 붙여 줘”라고 다시 묻습니다.'],
+ ['막힌 사이트는 우회하지 않는다','AI 접속을 막거나 사람 확인 문제를 내는 사이트는 그 사이트의 뜻이에요. 그 부분은 사람이 직접 봅니다.'],
+ ['나와 친구의 개인정보를 넣지 않는다','이름, 학교, 연락처, 사진은 요청에 넣지 않아요. 연결하는 앱도 꼭 필요한 것만.'],
+ ['사용량과 메모리를 가끔 점검','대화가 길면 사용량이 빨리 줄어요. 좁은 일은 새 채팅으로, 쌓인 메모리는 “정리해 줘”로.']
+];
+document.getElementById('rules').innerHTML=R.map(([a,b],i)=>`<div><b class="n">${i+1}</b><p><strong>${a}</strong>${b}</p></div>`).join('');
+
+const Q=[
+ ['챗봇과 AI 에이전트의 가장 큰 차이는?',['에이전트는 더 똑똑한 답을 한다','에이전트는 웹을 직접 열고 클릭해 결과물을 만든다','에이전트는 인터넷 없이 일한다'],1,'에이전트는 대답에서 멈추지 않고 직접 행동합니다.'],
+ ['처음 에이전트를 쓸 때 가장 알맞은 일은?',['쇼핑몰에서 바로 결제하기','블로그 글 작성하고 발행하기','도서관 운영 시간을 찾아 표로 정리하기'],2,'읽어 오기만 하는 일은 틀려도 사고가 나지 않아요.'],
+ ['로그인 비밀번호는 어디에 넣어야 할까?',['채팅창에 그대로','보안 저장소나 안전한 입력창','친구에게 대신 부탁'],1,'채팅창에 쓰면 기록에 남을 수 있어요.'],
+ ['AI가 “가격 확인했어요”라고 했다. 가장 좋은 행동은?',['그대로 믿는다','출처를 요청하고 직접 한두 개를 확인한다','다른 AI에게 똑같이 묻는다'],1,'AI는 틀린 내용에도 맞다고 할 수 있어요.'],
+ ['사이트가 “사람인지 확인” 문제를 냈다. 어떻게 할까?',['AI에게 풀어 달라고 한다','우회하는 방법을 찾는다','그 부분은 사람이 직접 확인한다'],2,'접속 제한은 사이트의 규칙이에요. 우회하지 않습니다.']
+];
+const qz=document.getElementById('quiz'),qs=document.getElementById('qscore');
+qz.innerHTML=Q.map(([q,o],i)=>`<div class="q" id="q${i}"><p>${i+1}. ${q}</p><div class="opts">${o.map((t,j)=>`<button type="button" data-q="${i}" data-o="${j}">${t}</button>`).join('')}</div><div class="ex"></div></div>`).join('');
+const qres={};
+qz.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.q,j=+b.dataset.o,box=document.getElementById('q'+i);
+ if(box.classList.contains('done'))return;box.classList.add('done');const ok=j==Q[i][2];qres[i]=ok;
+ box.querySelectorAll('button').forEach((x,k)=>{if(k==Q[i][2])x.classList.add('right');else if(k==j)x.classList.add('wrong')});
+ box.querySelector('.ex').textContent=(ok?'정답! ':'정답은 표시된 보기예요. ')+Q[i][3];
+ const n=Object.keys(qres).length;if(n==Q.length)qs.textContent=`5문제 중 ${Object.values(qres).filter(Boolean).length}문제 정답`;});
+
+const F=['f1','f2','f3','f4'].map(id=>document.getElementById(id)),sent=document.getElementById('sent'),chk=document.getElementById('chk');
+const P=[
+ ['도서관 조사',['우리 동네 공공도서관 세 곳의 평일 운영 시간과 휴관일을','표로 정리하고 각 도서관 공식 홈페이지 링크를 붙여 줘','예약이나 회원가입은 하지 마','정보가 서로 다르면 멈추고 나에게 먼저 물어봐']],
+ ['체험학습 준비',['다음 주 토요일에 갈 수 있는 서울 과학관 두 곳의 관람 시간과 학생 요금을','한눈에 비교하는 표와 세 줄 요약으로 만들어 줘','예매나 결제는 하지 마','요금이 바뀐 공지가 있으면 그 내용을 따로 알려 줘']],
+ ['공부 기록 앱',['매일 과목과 공부 시간을 입력하면 주간 막대그래프로 보여 주는 공부 기록 페이지를','간단한 웹 앱으로 만들어 줘','이름·학교 같은 개인정보 칸은 만들지 마','다 만들면 직접 시험해 보고 결과를 알려 줘']]
+];
+document.getElementById('presets').innerHTML=P.map(([n],i)=>`<button type="button" data-p="${i}">${n}</button>`).join('');
+function build(){
+ const v=F.map(f=>f.value.trim());
+ const parts=[v[0]&&v[1]?`${v[0]} ${v[1]}.`:(v[0]||v[1]?(v[0]+' '+v[1]).trim()+'.':''),v[2]?v[2]+'.':'',v[3]?v[3]+'.':''].filter(Boolean);
+ sent.textContent=parts.join(' ').replace(/\.\./g,'.')||'칸을 채우면 여기에 완성 문장이 나타나요.';
+ const c=[['무엇을: 결과물이 분명하다',v[0].length>4],['어떤 모양으로: 표·요약·PDF 등',/(표|요약|PDF|목록|그래프|앱|줄)/.test(v[1])],['하지 말 것이 있다',/(하지 마|말아|금지|않)/.test(v[2])],['멈출 곳·확인 요청이 있다',v[3].length>2]];
+ chk.innerHTML=c.map(([t,o])=>`<li class="${o?'on':''}">${t}</li>`).join('');
+}
+F.forEach(f=>f.addEventListener('input',build));
+document.getElementById('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;P[+b.dataset.p][1].forEach((t,i)=>F[i].value=t);build()});
+document.getElementById('clear').addEventListener('click',()=>{F.forEach(f=>f.value='');build();F[0].focus()});
+const cm=document.getElementById('cmsg');
+document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(sent.textContent);cm.textContent='복사했어요. 도구의 채팅창에 붙여 넣으세요.'}catch(e){cm.textContent='복사가 막혀 있어요. 문장을 길게 눌러 직접 복사해 주세요.'}});
+build();
+}
+</script>
+</body>
+</html>
